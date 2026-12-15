@@ -7,14 +7,14 @@ Site estático puro (sem framework/build): `index.html` + `css/style.css` + `js/
 - `public/index.html` — página única com seções âncora (#inicio, #templates, #servicos, #planos, #sobre, #pos-venda, #contato). Ícones SVG inline via `<symbol>`/`<use>`.
 - `public/css/style.css` — tokens de design em `:root`, seções por bloco, media queries 1080/980/640/420px, tema alto contraste (`body.high-contrast`).
 - `public/js/main.js` — gera cards de templates, monta links wa.me com `data-wa`, menu mobile, link ativo (scroll spy), reveal ao rolar, botão flutuante de WhatsApp, acessibilidade (escala de fonte e contraste em localStorage).
-- `public/img/` — `logo-sm.png` (logo transparente 900px), `icon.png` (favicon), `banner-planos.webp` (imagem de preços do usuário no hero), `covers/<segmento>/capa.webp` (capas dos templates).
+- `public/img/` — `logo-sm.png` (logo transparente 900px), `icon.png` (favicon), `mark.png` / `mark-sm.png` (símbolo `</>` extraído da logo, usado no visual do hero), `covers/<segmento>/capa.webp` (capas dos templates).
 - `assets/images/` — logo/ícone para branding do projeto (`app.config.ts`).
 
 ## Design
 - **Movimento**: Tech neon futurista — glassmorphism escuro com bordas em gradiente luminoso.
 - **Princípios**: contraste alto sobre navy profundo; gradientes como assinatura, nunca como fundo inteiro; cartas com borda-gradiente de 2px; micro-interações discretas.
 - **Cor**: navy profundo (#05041a, #020316) representa tecnologia; ciano (#00d4ff) = energia/ação; violeta (#8b2bff) = criatividade; gradiente ciano→azul→violeta replica a marca.
-- **Layout**: hero em duas colunas com banner inclinado e badges flutuantes; marquee; grids assimétricos (stats deslocados, combos com preenchimento diferenciado).
+- **Layout**: hero em duas colunas com o símbolo `</>` em órbita (anéis animados, halo neon e partículas) e três badges flutuantes; marquee; grids assimétricos (stats deslocados, combos com preenchimento diferenciado).
 - **Elementos-assinatura**: borda-gradiente 2px, kicker com traço gradiente, glow neon em preços e botões.
 - **Interação**: hover eleva e intensifica o glow; botão WhatsApp expande opções de número.
 - **Animação**: reveal por IntersectionObserver, float do banner no hero, pulse no botão de WhatsApp; respeita `prefers-reduced-motion`.

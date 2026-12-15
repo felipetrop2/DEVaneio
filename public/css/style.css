@@ -246,26 +246,85 @@ h2 {
 .hero-points li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
 .hero-points svg { width: 16px; height: 16px; color: var(--cyan); }
 
-.hero-visual { position: relative; }
-.hero-visual .frame {
+.hero-visual {
   position: relative;
-  border-radius: var(--radius-xl);
-  padding: 2px;
-  background: var(--grad-diag);
-  box-shadow: 0 40px 90px -30px rgba(139, 43, 255, 0.65), 0 0 0 1px rgba(0, 212, 255, 0.1);
-  transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
-  animation: floaty 7s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
 }
-.hero-visual .frame img { border-radius: calc(var(--radius-xl) - 2px); width: 100%; }
-.hero-visual .orbit {
+.stage {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+/* Halo central */
+.stage-glow {
   position: absolute;
-  width: 70%; height: 70%;
-  left: -12%; bottom: -14%;
+  inset: 14%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.25), transparent 65%);
-  filter: blur(30px);
+  background:
+    radial-gradient(circle at 35% 40%, rgba(0, 212, 255, 0.30), transparent 55%),
+    radial-gradient(circle at 68% 62%, rgba(139, 43, 255, 0.36), transparent 58%);
+  filter: blur(36px);
+  animation: breathe 6s ease-in-out infinite;
   z-index: -1;
 }
+/* Núcleo discreto */
+.ring-core {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13, 10, 43, 0.85) 0%, rgba(13, 10, 43, 0.5) 55%, transparent 72%);
+  border: 1px solid rgba(140, 120, 255, 0.16);
+  box-shadow: inset 0 0 60px rgba(0, 212, 255, 0.12);
+}
+/* Anéis orbitais */
+.ring { position: absolute; border-radius: 50%; pointer-events: none; }
+.ring-1 { inset: 0; border: 1px dashed rgba(0, 212, 255, 0.28); animation: spin 48s linear infinite; }
+.ring-2 { inset: 9%; border: 1px dotted rgba(180, 160, 255, 0.32); animation: spin 34s linear infinite reverse; }
+.ring-3 { inset: 4.5%; animation: spin 22s linear infinite; }
+.ring-3::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: conic-gradient(from 0deg, transparent 0 60%, rgba(0, 212, 255, 0.9) 78%, rgba(139, 43, 255, 0.9) 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+}
+.ring i {
+  position: absolute;
+  top: -4px; left: 50%;
+  width: 8px; height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 14px 3px rgba(0, 212, 255, 0.7);
+}
+.ring-2 i { top: auto; bottom: 12%; left: 3%; width: 6px; height: 6px; background: var(--magenta); box-shadow: 0 0 14px 3px rgba(178, 59, 255, 0.7); }
+.ring-3 i { top: auto; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: #fff; box-shadow: 0 0 16px 4px rgba(139, 43, 255, 0.8); }
+
+/* Símbolo </> */
+.mark {
+  position: relative;
+  width: 60%;
+  height: auto;
+  filter:
+    drop-shadow(0 0 18px rgba(0, 212, 255, 0.35))
+    drop-shadow(0 0 44px rgba(139, 43, 255, 0.35));
+  animation: markFloat 6s ease-in-out infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes markFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+
 .badge-float {
   position: absolute;
   display: flex; align-items: center; gap: 10px;
@@ -280,12 +339,10 @@ h2 {
 }
 .badge-float svg { width: 18px; height: 18px; color: var(--cyan); }
 .badge-float small { display: block; font-size: 0.7rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
-.badge-float.b1 { top: 22px; right: -18px; }
-.badge-float.b2 { bottom: 36px; left: -30px; }
-@keyframes floaty {
-  0%, 100% { transform: perspective(1200px) rotateY(-8deg) rotateX(3deg) translateY(0); }
-  50% { transform: perspective(1200px) rotateY(-4deg) rotateX(1deg) translateY(-12px); }
-}
+.badge-float.b1 { top: 9%; right: -6px; animation: bob 5s ease-in-out infinite; }
+.badge-float.b2 { bottom: 17%; left: -12px; animation: bob 6s ease-in-out 1.2s infinite; }
+.badge-float.b3 { top: 2%; left: -4%; animation: bob 5.5s ease-in-out 0.6s infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
 /* ===================== LOGOS/FAIXA MARQUEE ===================== */
 .marquee {
@@ -714,9 +771,10 @@ body.high-contrast .price-value { text-shadow: none; }
 }
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-  .hero-visual .frame { transform: none; animation: none; max-width: 640px; }
-  .badge-float.b1 { right: 6px; }
-  .badge-float.b2 { left: 6px; }
+  .hero-visual { margin-top: 8px; }
+  .stage { width: min(100%, 440px); }
+  .badge-float.b1 { right: 8px; }
+  .badge-float.b2 { left: 8px; }
   .about-grid { grid-template-columns: 1fr; gap: 48px; }
   .addons-inner { grid-template-columns: 1fr; }
   .addons-title { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
@@ -745,7 +803,6 @@ body.high-contrast .price-value { text-shadow: none; }
   section { padding: 64px 0; }
   .hero { padding-top: calc(var(--header-h) + 44px); }
   .brand img { height: 36px; }
-  .hero-visual .frame { transform: none; }
   .badge-float { display: none; }
   .addons-list { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
